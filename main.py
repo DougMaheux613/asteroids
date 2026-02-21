@@ -1,6 +1,8 @@
 import pygame
 from player import Player
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
+from constants import *
 from logger import log_state
 
 def main():
@@ -15,11 +17,15 @@ def main():
      # create groups, and add the Player class to these groups
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
 
     # create an instance of the Player class
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
-   
+    asteroidfield = AsteroidField()
+
     # infinite game loop below
     while True:
         log_state()
